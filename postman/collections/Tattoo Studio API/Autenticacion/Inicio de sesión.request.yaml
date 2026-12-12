@@ -8,9 +8,19 @@ body:
   type: json
   content: "{\r
 
-    \    \"correo\": \"prueba@example.com\",\r
+    \    \"correo\": \"{{correo_registro}}\",\r
 
     \    \"password\": \"{{password}}\"\r
 
     }"
+scripts:
+  - type: afterResponse
+    code: "if (pm.response.code === 200) {\r
+
+      \    const respuesta = pm.response.json();\r
+
+      \    pm.environment.set(\"token\", respuesta.token);\r
+
+      }"
+    language: text/javascript
 order: 3000

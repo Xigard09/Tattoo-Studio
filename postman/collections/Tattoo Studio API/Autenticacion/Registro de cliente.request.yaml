@@ -8,15 +8,25 @@ body:
   type: json
   content: "{\r
 
-    \    \"nombre\": \"Cliente Prueba\",\r
+    \    \"nombre\": \"Cliente Demostracion\",\r
+
+    \    \"correo\": \"{{correo_registro}}\",\r
 
     \    \"telefono\": \"3001234567\",\r
-
-    \    \"correo\": \"prueba@example.com\",\r
 
     \    \"password\": \"{{password}}\",\r
 
     \    \"password_confirmation\": \"{{password}}\"\r
 
     }"
+scripts:
+  - type: beforeRequest
+    code: |
+      const correo = "demo." + Date.now() + "@example.com";
+
+      pm.environment.set("correo_registro", correo);
+      pm.variables.set("correo_registro", correo);
+
+      console.log("Correo generado:", correo);
+    language: text/javascript
 order: 2000

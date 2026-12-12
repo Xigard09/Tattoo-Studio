@@ -67,7 +67,7 @@ Tattoo-Studio/
 
 ## Base de datos
 
-Utilizamos MySQL y la base de datos `tattoo_book`. Las entidades principales son cliente, tatuador, servicio y cita. Sanctum utiliza además la tabla `personal_access_tokens`.
+Utilizamos MySQL y la base de datos `tattoo_book_v2`. Las entidades principales son cliente, tatuador, servicio y cita. Sanctum utiliza además la tabla `personal_access_tokens`.
 
 ## Estándares de codificación
 
@@ -112,7 +112,7 @@ Si ya existe un `.env` configurado, conservarlo. Ajustar la conexión según las
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=tattoo_book
+DB_DATABASE=tattoo_book_v2
 DB_USERNAME=root
 DB_PASSWORD=
 ```
@@ -163,6 +163,10 @@ Durante el desarrollo comprobamos el registro, consulta, edición y cancelación
 
 Para repetir las pruebas, registrar un cliente de prueba, seleccionar un tatuador y servicio activos y utilizar fechas futuras. Comprobar que una reserva superpuesta sea rechazada y que una cita cancelada permanezca en el historial sin acciones de edición o cancelación.
 
+Durante la GA8 realizamos pruebas de integración entre el frontend, la API REST y la base de datos MySQL. Verificamos el registro de clientes, la autenticación, la persistencia de sesión, la navegación protegida, la consulta del catálogo y la gestión de citas.
+
+Identificamos y corregimos un mensaje de validación poco descriptivo al intentar registrar un correo electrónico duplicado. Posteriormente realizamos pruebas de regresión para comprobar que el registro y el inicio de sesión continuaran funcionando correctamente.
+
 ## Pruebas de la API
 
 Utilizamos Postman. La colección se encuentra en `postman/`.
@@ -192,3 +196,11 @@ Repositorio: https://github.com/Xigard09/Tattoo-Studio
 | `02207bd` | Gestión de citas en React |
 
 Trabajamos con commits descriptivos y sincronizamos mediante `push` y `pull`. No subir `.env`, contraseñas, tokens, copias de bases de datos con información sensible, `node_modules`, `vendor` ni archivos generados de compilación.
+
+## Seguridad y protección de credenciales
+
+- Las contraseñas se almacenan mediante hashing.
+- El atributo password se oculta en las respuestas JSON.
+- Las rutas privadas de la API utilizan Laravel Sanctum.
+- Los archivos .env del backend y frontend se excluyen del control de versiones mediante .gitignore.
+- Las credenciales y tokens de Postman deben configurarse localmente y no publicarse en el repositorio.

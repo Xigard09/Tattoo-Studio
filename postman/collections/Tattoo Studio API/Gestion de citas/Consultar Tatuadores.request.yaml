@@ -1,0 +1,4 @@
+$kind: http-request
+url: "\t{{base_url}}/api/tatuadores"
+method: GET
+order: 6214

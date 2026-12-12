@@ -8,7 +8,7 @@ body:
   type: json
   content: "{\r
 
-    \    \"fecha_cita\": \"2026-12-16\",\r
+    \    \"fecha_cita\": \"{{fecha_cita}}\",\r
 
     \    \"hora\": \"16:00\",\r
 
@@ -21,4 +21,20 @@ auth:
   type: bearer
   credentials:
     token: "{{token}}"
-order: 8000
+scripts:
+  - type: afterResponse
+    code: "pm.environment.unset(\"id_cita\");\r
+
+      \r
+
+      const respuesta = pm.response.json();\r
+
+      \r
+
+      if (pm.response.code === 201 && respuesta.cita?.id_cita) {\r
+
+      \    pm.environment.set(\"id_cita\", respuesta.cita.id_cita);\r
+
+      }"
+    language: text/javascript
+order: 3000

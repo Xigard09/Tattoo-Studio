@@ -8,17 +8,17 @@ body:
   type: json
   content: "{\r
 
-    \    \"fecha_cita\": \"2026-12-20\",\r
+    \    \"fecha_cita\": \"{{fecha_cita}}\",\r
 
-    \    \"hora\": \"10:00\",\r
+    \    \"hora\": \"11:00\",\r
 
-    \    \"id_tatuador\": 1,\r
+    \    \"id_tatuador\": 2,\r
 
-    \    \"id_servicio\": 2\r
+    \    \"id_servicio\": 3\r
 
     }"
 auth:
   type: bearer
   credentials:
     token: "{{token}}"
-order: 9000
+order: 4000

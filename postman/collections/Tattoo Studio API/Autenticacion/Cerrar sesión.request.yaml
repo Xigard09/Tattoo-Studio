@@ -8,4 +8,12 @@ auth:
   type: bearer
   credentials:
     token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: "if (pm.response.code === 200 || pm.response.code === 204) {\r
+
+      \    pm.environment.unset(\"token\");\r
+
+      }"
+    language: text/javascript
 order: 5000

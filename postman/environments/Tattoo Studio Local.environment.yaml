@@ -1,10 +1,12 @@
 name: Tattoo Studio Local
 values:
   - key: base_url
-    value: "http://127.0.0.1:8000"
-  - key: token
-    value: ""
-  - key: id_cita
-    value: "10"
+    value: 'http://127.0.0.1:8000'
   - key: password
-    value: ""
+    value: ''
+  - key: fecha_cita
+    value: ''
+  - key: correo_registro
+    value: ''
+  - key: id_cita
+    value: ''

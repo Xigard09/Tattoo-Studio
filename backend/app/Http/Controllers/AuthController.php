@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers;
-
 use App\Models\Cliente;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -16,6 +14,14 @@ class AuthController extends Controller
             'telefono' => 'nullable|string|max:30',
             'correo' => 'required|email|max:100|unique:cliente,correo',
             'password' => 'required|string|min:8|max:72|confirmed'
+        ], [
+            'nombre.required' => 'El nombre es obligatorio.',
+            'correo.required' => 'El correo electrónico es obligatorio.',
+            'correo.email' => 'Ingresa un correo electrónico válido.',
+            'correo.unique' => 'El correo electrónico ya se encuentra registrado.',
+            'password.required' => 'La contraseña es obligatoria.',
+            'password.min' => 'La contraseña debe tener al menos 8 caracteres.',
+            'password.confirmed' => 'Las contraseñas no coinciden.'
         ]);
 
         $cliente = Cliente::create([
@@ -30,18 +36,19 @@ class AuthController extends Controller
             'mensaje' => 'Cliente registrado correctamente',
             'cliente' => $cliente
         ], 201);
-        
     }
-    // Cierre de sesion
-public function logout(Request $request)
-{
-    $request->user()->currentAccessToken()->delete();
 
-    return response()->json([
-        'mensaje' => 'Sesion cerrada correctamente'
-    ], 200);
-}
-    // Inicio de sesion
+    // Cierre de sesión
+    public function logout(Request $request)
+    {
+        $request->user()->currentAccessToken()->delete();
+
+        return response()->json([
+            'mensaje' => 'Sesión cerrada correctamente'
+        ], 200);
+    }
+
+    // Inicio de sesión
     public function login(Request $request)
     {
         $datos = $request->validate([

@@ -29,7 +29,7 @@ Route::get('/estado', function () {
 
     Route::get('/servicios', [CatalogoController::class, 'servicios']);
 
-// Rutas protegidas
+    // Rutas protegidas
     Route::middleware('auth:sanctum')->group(function () {
 
     // Autenticacion
